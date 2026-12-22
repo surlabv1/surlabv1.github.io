@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111214">
+<title>SSS ve Geliştiriciler | SurLab</title>
+<link rel="icon" type="image/png" href="logo.png">
+<script src="i18n.js?v=2"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&display=swap"><link rel="stylesheet" href="style.css?v=4"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="pro.css?v=14">
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></symbol>
+<symbol id="c" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="s" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="g" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M12 14v6M4 12h6M14 12h6"/></symbol>
+<symbol id="p" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="j" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18 14h.01"/></symbol>
+</defs></svg>
+<header class="top"><div class="wrap"><nav>
+<a class="logo" href="index.html" data-p="index"><img src="logo.png" alt="" width="36" height="36"><span class="brand">SurLab</span></a>
+<div class="nav-links"><a href="index.html" data-p="index">Ana Sayfa</a><a href="projeler.html" data-p="projeler" aria-current="true">Projeler</a><a href="iletisim.html" data-p="iletisim">İletişim</a></div>
+<div class="nav-tools" data-i18n-skip>
+    <button class="tool-btn" id="langBtn" type="button" aria-label="Dili İngilizceye çevir"><span class="l-tr lang-on">TR</span><span class="lang-sep">/</span><span class="l-en lang-off">EN</span></button>
+    <button class="tool-btn theme-btn" id="themeBtn" type="button" aria-label="Açık temaya geç">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</nav><nav class="subnav" aria-label="SurLab"><b data-i18n-skip>SurLab</b><div><a href="projeler.html" data-p="projeler">Genel Bakış</a><a href="model.html" data-p="model">3D Model</a><a href="teknik.html" data-p="teknik">Teknik</a><a href="ucus.html" data-p="ucus">Uçuş</a><a href="manuel.html" data-p="manuel">Simülasyon</a><a href="galeri.html" data-p="galeri">Galeri</a><a href="sss.html" data-p="sss" aria-current="page">SSS</a></div></nav></div></header>
+<main class="wrap">
+<section id="sss">
+<h2>Sık sorulan sorular</h2><p class="sub">Merak edilenlerin kısa cevapları.</p>
+<div class="faq">
+<details><summary>SurLab bir şarjla kaç dakika uçar?</summary><p>Üreticiye göre en fazla yaklaşık 13 dakika uçar. Pil 1100 mAh’dir ve tam şarj olması yaklaşık 1 saat 30 dakika sürer.</p></details>
+<details><summary>Ne kadar uzağa ve yükseğe uçabilir?</summary><p>Maksimum uçuş mesafesi 100 m, maksimum uçuş yüksekliği 30 m’dir.</p></details>
+<details><summary>Kapalı alanda uçurabilir miyim?</summary><p>Evet. Alt kamera ve kızılötesi modülden oluşan Vision Positioning System sayesinde SurLab olduğu yerde sabit durabilir, bu yüzden kapalı alan uçuşuna uygundur.</p></details>
+<details><summary>Bağlantı koparsa ne olur?</summary><p>Failsafe koruması devreye girer; bağlantı kesilirse veya uygulama çökerse SurLab güvenli şekilde kendiliğinden iner.</p></details>
+<details><summary>SurLab nasıl kontrol edilir?</summary><p>SurLab uygulaması ile Wi-Fi üzerinden bağlanıp sanal joystickler kullanılır. Uyumlu bir Bluetooth kumanda (Gamesir T1D) ile de uçurulabilir.</p></details>
+<details><summary>Akıllı uçuş modlarını kullanmak için ne gerekir?</summary><p>Bounce, 8D Flips, Throw &amp; Go ve EZ Shots gibi modları kullanmak için pil seviyesi en az %50 olmalıdır.</p></details>
+<details><summary>Fotoğraf ve video kalitesi nedir?</summary><p>5 MP kamerayla 2592 × 1936 çözünürlüğünde fotoğraf, 1280 × 720 çözünürlükte 30p MP4 video kaydedilir. Elektronik görüntü sabitleme (EIS) de vardır.</p></details>
+<details><summary>Yağmurda veya rüzgârlı havada uçurabilir miyim?</summary><p>Hayır. Yalnızca kapalı alanda ya da rüzgârsız açık alanda uçurun; yağmur, sis, rüzgâr ve parazitli bölgelerden uzak durun.</p></details>
+<details><summary>3D modelde neler yapabilirim?</summary><p>Modeli sürükleyerek döndürebilir, parçaya tıklayarak seçebilir; Taşı, Döndür ve Boyut araçlarıyla değiştirebilirsiniz. Kaydet ve Yükle düğmeleriyle düzeninizi dosya olarak saklayabilirsiniz.</p></details>
+</div>
+</section></main>
+<footer class="wrap">© 2026 SurLab Projesi · Topkapı Sur Okulları.
+</footer>
+<script src="links.js?v=5"></script>
+<script>window.I18N.init();</script>
+<script>
+// SSS: akıcı aç/kapa animasyonu + sırayla görünme
+(function () {
+  var faq = document.querySelector(".faq");
+  if (!faq) return;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items = Array.prototype.slice.call(faq.querySelectorAll("details"));
+
+  items.forEach(function (d, i) {
+    d.style.setProperty("--i", i);
+    var s = d.querySelector("summary");
+    var open = d.open, anim = null;
+
+    s.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (reduce || !d.animate) { d.open = !d.open; return; }
+
+      var start = d.offsetHeight;
+      if (anim) { anim.onfinish = null; anim.cancel(); }
+      open = !open;
+      d.style.overflow = "hidden";
+      if (open) d.open = true;
+      var end = open ? d.offsetHeight : s.offsetHeight + 2;
+
+      anim = d.animate(
+        { height: [start + "px", end + "px"] },
+        { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)" }
+      );
+      anim.onfinish = function () {
+        d.open = open;
+        d.style.overflow = "";
+        anim = null;
+      };
+    });
+  });
+
+  faq.classList.add("anim");
+  function show(el) { el.classList.add("in"); }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { show(en.target); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15 });
+    items.forEach(function (d) { io.observe(d); });
+  } else {
+    items.forEach(show);
+  }
+})();
+</script>
+</body>
+</html>

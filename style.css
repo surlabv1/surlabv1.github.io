@@ -1,0 +1,1205 @@
+:root {
+    --bg: #111214;
+    --surface: #1b1d21;
+    --text: #f6f4f2;
+    --muted: #aaa6a1;
+    --accent: #ff6a00;
+    --accent2: #ff8c1a;
+    --border: #33302d;
+    --glow: rgba(255,106,0, .35);
+    --accent-rgb: 255,106,0;
+    --accent2-rgb: 255,140,26;
+    --accent3: #ffb066;
+    --header-bg: rgba(17,18,20, .82);
+    --toolbar-bg: rgba(17,18,20, .9);
+    --on-accent: #1a0b00;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100%;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(var(--accent2-rgb), .18), transparent 60%),
+        var(--bg);
+    color: var(--text);
+    font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--bg);
+    z-index: 20;
+}
+
+.wrap,
+main {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+/* NAVİGASYON */
+
+header.top {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 21;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+    padding: 14px 0;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: .2em;
+}
+
+.logo span {
+    color: var(--accent);
+    text-shadow: 0 0 12px var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(10px, 1.8vw, 22px);
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 600;
+    position: relative;
+    padding: 6px 0;
+    transition: color .2s;
+}
+
+nav a span {
+    display: inline-block;
+    color: var(--accent);
+    transition: transform .25s;
+}
+
+nav a:hover {
+    color: var(--text);
+}
+
+nav a:hover span {
+    transform: translateY(4px);
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    box-shadow: 0 0 10px var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s;
+}
+
+nav a:hover::after {
+    transform: scaleX(1);
+}
+
+/* BAŞLIK VE HERO */
+
+.eyebrow {
+    font-size: .76rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 14px;
+}
+
+h1 {
+    font-size: clamp(2.3rem, 6vw, 3.8rem);
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    margin: 0 0 18px;
+}
+
+h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--accent), var(--accent3), var(--accent));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shift 6s linear infinite;
+}
+
+h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+    letter-spacing: -.02em;
+    margin: 0 0 8px;
+}
+
+.lead {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 520px;
+    margin: 0 0 28px;
+}
+
+.sub {
+    color: var(--muted);
+    margin: 0 0 30px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 40px;
+    align-items: center;
+    padding: 64px 0 24px;
+}
+
+/* BUTONLAR */
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: var(--on-accent);
+    text-decoration: none;
+    font-weight: 700;
+    margin: 0 10px 10px 0;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px -6px var(--glow);
+}
+
+.btn.alt {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn.alt:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 22px -6px var(--glow);
+}
+
+/* DRONE GÖRSELİ */
+
+.art {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 22px;
+    color: var(--accent);
+    animation: glow 4s ease-in-out infinite;
+}
+
+/* Ana sayfa drone: sayfa açılınca belirgin biçimde sahneye girer,
+   yerini aldıktan sonra kendi ekseninde sonsuz ve yumuşakça döner. */
+.hero-drone-entry {
+    width: 100%;
+    opacity: 1;
+    transform: translate3d(0,0,0) scale(1) rotate(0);
+    filter: none;
+    will-change: transform, opacity, filter;
+    animation: drone-arrive 2.4s cubic-bezier(.16, 1, .3, 1) .08s both;
+}
+
+.hero-drone-rotation {
+    width: 100%;
+    transform-origin: 50% 50%;
+    animation: drone-slow-rotate 24s linear 3s infinite;
+}
+
+.art svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    transform-origin: 50% 50%;
+    filter: drop-shadow(0 0 8px var(--glow));
+    animation: drone-hover 4.8s ease-in-out 3s infinite;
+}
+
+/* Drone yerine oturunca pervaneler çalışmaya başlar. */
+.rotor {
+    animation: spin .42s linear 2.75s infinite;
+}
+
+.rotor.r2 {
+    animation-duration: .36s;
+    animation-delay: 2.75s;
+    animation-direction: reverse;
+}
+
+.eye {
+    transform-origin: 160px 110px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* AŞAĞI YÖNLENDİRME */
+
+.scroll-cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: max-content;
+    margin: 12px auto 0;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .18em;
+}
+
+.scroll-cue i {
+    font-style: normal;
+    color: var(--accent);
+    font-size: 2rem;
+    line-height: 1;
+    animation: cue 1.35s ease-in-out infinite;
+}
+
+/* GENEL BÖLÜMLER */
+
+section {
+    padding: 64px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.card,
+.spec {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+
+.card:hover,
+.spec:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 34px -16px var(--glow);
+}
+
+.i {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-bottom: 14px;
+    filter: drop-shadow(0 0 6px var(--glow));
+}
+
+.n {
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: .1em;
+}
+
+.card h3 {
+    margin: 6px 0;
+    font-size: 1.05rem;
+}
+
+.card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .95rem;
+}
+
+/* TEKNİK ÖZET KARTLARI */
+
+.specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.spec {
+    text-align: center;
+    padding: 22px 10px;
+}
+
+.spec b {
+    display: block;
+    font-size: 1.8rem;
+    color: var(--accent);
+    text-shadow: 0 0 18px var(--glow);
+}
+
+.spec span {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+/* 3D MODEL VE PARÇA İNCELEME */
+
+.viewer {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 18px;
+}
+
+.stage {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    min-height: 380px;
+    background:
+        radial-gradient(circle at 50% 55%, rgba(var(--accent-rgb), .16), transparent 62%),
+        var(--surface);
+    overflow: hidden;
+    transition: border-color .3s, box-shadow .3s, background .3s;
+}
+
+/* Sol taraftaki alana parça sürüklendiğinde oluşan görsel etki */
+.stage.drag-over {
+    border-color: var(--accent);
+    box-shadow: 0 0 24px var(--glow);
+    background: radial-gradient(circle at 50% 55%, rgba(var(--accent-rgb), .28), transparent 62%), var(--surface);
+}
+
+#tello3d {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+}
+
+#tello3d.drag {
+    cursor: grabbing;
+}
+
+.hint {
+    position: absolute;
+    left: 16px;
+    bottom: 12px;
+    font-size: .78rem;
+    color: var(--muted);
+    letter-spacing: .06em;
+    pointer-events: none;
+}
+
+.inspector {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Sürüklenebilir buton ayarları ve imleci */
+.parts button,
+.part-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 9px 14px;
+    cursor: grab;
+    user-select: none;
+    transition: color .2s, background .2s, border-color .2s, box-shadow .2s;
+}
+
+.parts button:active,
+.part-button:active {
+    cursor: grabbing;
+}
+
+.parts button:hover,
+.part-button:hover {
+    color: var(--text);
+    border-color: var(--accent);
+    box-shadow: 0 0 12px var(--glow);
+}
+
+.parts button[aria-pressed="true"],
+.parts button.active,
+.part-button.active {
+    color: var(--on-accent);
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 18px -2px var(--glow);
+}
+
+.detail {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 16px;
+    padding: 22px;
+    animation: detailIn .35s ease;
+}
+
+.detail h3 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+}
+
+.detail p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: .95rem;
+}
+
+.detail small {
+    color: var(--accent);
+    letter-spacing: 2px;
+}
+
+.detail dl {
+    margin: 0;
+}
+
+.detail div,
+.detail-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+    font-size: .9rem;
+}
+
+.detail dt,
+.detail-info span {
+    color: var(--muted);
+}
+
+.detail dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+}
+
+.detail-info b {
+    color: var(--accent);
+    text-align: right;
+}
+
+/* TEKNİK GÖSTERGE PANELİ */
+
+.dash {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.gauge {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px 14px 16px;
+    text-align: center;
+    transition: border-color .3s, transform .3s;
+}
+
+.gauge:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.gauge svg {
+    width: 100%;
+    max-width: 130px;
+    display: block;
+    margin: 0 auto;
+    transform: rotate(-90deg);
+}
+
+.gauge circle {
+    fill: none;
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+
+.gauge .tr {
+    stroke: var(--border);
+}
+
+.gauge .fg {
+    stroke: var(--accent);
+    stroke-dasharray: 327;
+    stroke-dashoffset: 327;
+    transition: stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1);
+    filter: drop-shadow(0 0 6px var(--accent));
+}
+
+.gauge.on .fg {
+    stroke-dashoffset: 0;
+}
+
+.gv {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.gv b {
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.gv small {
+    color: var(--muted);
+    font-size: .75rem;
+}
+
+.gauge p {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: .88rem;
+}
+
+/* TEKNİK TABLO */
+
+.tw {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td {
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+td:first-child {
+    color: var(--muted);
+}
+
+td:last-child {
+    text-align: right;
+    font-weight: 600;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+tr:hover {
+    background: rgba(var(--accent-rgb), .07);
+}
+
+/* İLK UÇUŞ ADIMLARI */
+
+.steps {
+    counter-reset: s;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+}
+
+.steps li {
+    counter-increment: s;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 18px 18px 58px;
+    position: relative;
+    color: var(--muted);
+}
+
+.steps li::before {
+    content: counter(s);
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: .9rem;
+    box-shadow: 0 0 14px var(--glow);
+}
+
+/* GÜVENLİK NOTU */
+
+.note {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 18px 22px;
+    color: var(--muted);
+}
+
+.note li {
+    margin: 4px 0;
+}
+
+/* İLETİŞİM */
+
+.cta {
+    text-align: center;
+    border: 1px solid var(--accent);
+    background:
+        linear-gradient(135deg, rgba(var(--accent-rgb), .18), rgba(var(--accent2-rgb), .12)),
+        var(--surface);
+    border-radius: 22px;
+    padding: 52px 20px;
+    box-shadow: 0 0 60px -20px var(--glow);
+}
+
+.cta p {
+    color: var(--muted);
+}
+
+.cta a {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--accent);
+    color: var(--on-accent);
+    padding: 12px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.cta a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 28px var(--glow);
+}
+
+/* FOOTER */
+
+footer {
+    color: var(--muted);
+    text-align: center;
+    padding: 34px 20px;
+    font-size: .88rem;
+    border-top: 1px solid var(--border);
+}
+
+.sources {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.sources a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.sources a:hover {
+    text-decoration: underline;
+}
+
+/* ODAKLANMA */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* ANİMASYONLAR */
+
+@keyframes drone-arrive {
+    0% {
+        opacity: 0;
+        filter: blur(7px);
+        transform: translate3d(86px, 42px, 0) scale(.62) rotate(-16deg);
+    }
+    68% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate3d(-5px, -3px, 0) scale(1.035) rotate(1.5deg);
+    }
+    86% {
+        transform: translate3d(2px, 1px, 0) scale(.99) rotate(-.5deg);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate3d(0,0,0) scale(1) rotate(0);
+    }
+}
+
+/* Uçuş turu: yana yatıp süzülür, takla atar, ileri dalar ve merkeze döner. */
+@keyframes drone-flight {
+    0%, 100% { transform: translate(0, 0) rotateX(0) rotateY(0) rotate(0) scale(1); }
+    14% { transform: translate(-8%, -4%) rotateX(8deg) rotateY(-24deg) rotate(-9deg) scale(.94); }
+    30% { transform: translate(8%, -2%) rotateX(6deg) rotateY(24deg) rotate(9deg) scale(.94); }
+    42% { transform: translate(0, 0) rotateX(0) rotateY(0) rotate(0) scale(1); }
+    56% { transform: translate(0, -5%) rotateX(0) rotateY(360deg) rotate(0) scale(.88); }
+    70% { transform: translate(0, 4%) rotateX(32deg) rotateY(360deg) rotate(0) scale(1.08); }
+    84% { transform: translate(5%, -3%) rotateX(-14deg) rotateY(344deg) rotate(-5deg) scale(.96); }
+    100% { transform: translate(0, 0) rotateX(0) rotateY(360deg) rotate(0) scale(1); }
+}
+
+@keyframes drone-hover {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes shift {
+    to { background-position: 200% center; }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: .4;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.35);
+    }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 0 transparent; }
+    50% { box-shadow: 0 18px 50px -22px var(--glow); }
+}
+
+@keyframes cue {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: .55;
+    }
+    50% {
+        transform: translateY(8px);
+        opacity: 1;
+    }
+}
+
+@keyframes detailIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SCROLL REVEAL */
+
+.rv {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.rv.in {
+    opacity: 1;
+    transform: none;
+}
+
+/* Hareket azaltma tercihi olan kullanıcılar için animasyonları kapat. */
+@media (prefers-reduced-motion: reduce) {
+    .hero-drone-entry {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        animation: none;
+    }
+
+    .hero-drone-rotation,
+    .art svg,
+    .rotor,
+    .eye,
+    .art {
+        animation: none !important;
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 820px) {
+    .viewer {
+        grid-template-columns: 1fr;
+    }
+
+    .stage {
+        min-height: 320px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 36px;
+    }
+}
+
+/* MOBİL */
+
+@media (max-width: 700px) {
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    nav a {
+        font-size: .82rem;
+    }
+
+    section {
+        padding: 48px 0;
+    }
+
+    .detail-info {
+        flex-direction: column;
+    }
+}
+
+/* HAREKET AZALTMA */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rv {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ==================================
+   3D DRONE MONTAJ SİSTEMİ
+================================== */
+
+.viewer {
+    align-items: stretch;
+}
+
+.stage {
+    min-height: 480px;
+    isolation: isolate;
+}
+
+#tello3d {
+    display: block;
+    z-index: 1;
+    touch-action: none;
+}
+
+.hint {
+    z-index: 2;
+}
+
+.parts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.parts button {
+    width: 100%;
+    border-radius: 9px;
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 12px;
+    padding: 10px;
+    cursor: grab;
+}
+
+.parts button span:first-child {
+    font-size: 17px;
+}
+
+.parts button.active {
+    background: rgba(var(--accent-rgb), .18);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.parts button:active {
+    cursor: grabbing;
+}
+
+.model-toolbar {
+    position: absolute;
+    z-index: 5;
+    top: 55px;
+    left: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: calc(100% - 24px);
+}
+
+.model-toolbar button {
+    padding: 8px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--toolbar-bg);
+    color: var(--text);
+    font-size: 11px;
+}
+
+.model-toolbar button.active {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(var(--accent-rgb), .12);
+}
+
+.model-toolbar button:hover {
+    border-color: var(--accent);
+}
+
+.part-detail-empty {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.part-detail-meta {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.part-detail-meta b {
+    color: var(--accent);
+}
+
+#partDetail input {
+    width: 100%;
+    margin-top: 8px;
+}
+
+#partDetail button {
+    margin-top: 12px;
+}
+
+@media(max-width:820px) {
+    .stage {
+        min-height: 400px;
+    }
+
+    .model-toolbar {
+        top: 48px;
+    }
+}
+
+@media(max-width:500px) {
+    .stage {
+        min-height: 340px;
+    }
+
+    .model-toolbar button {
+        padding: 7px;
+        font-size: 10px;
+    }
+
+    .parts {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* STL model yükleme göstergesi */
+.model-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 80%;
+    padding: 10px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    background: var(--toolbar-bg, rgba(17,18,20, .9));
+    color: var(--text);
+    font-size: .85rem;
+    text-align: center;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.model-loading.error {
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+}
+
+
+/* DÜZELTMELER */
+.plain-list { list-style: none; margin: 8px 0 0; padding: 0; color: var(--muted); font-size: .95rem; }
+.plain-list li { padding: 6px 0; border-top: 1px solid var(--border); }
+.plain-list li:first-child { border-top: 0; }
+.stage:focus { outline: none; }
+
+@media (max-width: 700px) {
+    html { scroll-padding-top: 110px; }
+    .nav-links { flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: 16px; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    nav a { white-space: nowrap; }
+}
+
+/* SSS */
+.faq { display: grid; gap: 12px; }
+.faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; transition: border-color .25s, box-shadow .25s; }
+.faq details:hover, .faq details[open] { border-color: var(--accent); }
+.faq details[open] { box-shadow: 0 12px 30px -18px var(--glow); }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 52px 16px 20px; font-weight: 600; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 1.4rem; line-height: 1; transition: transform .25s; }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { margin: 0; padding: 0 20px 18px; color: var(--muted); font-size: .95rem; }
+
+/* SSS ANİMASYONLARI */
+.faq { counter-reset: q; }
+.faq details { position: relative; overflow: hidden; }
+.faq details::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(var(--accent), var(--accent2)); box-shadow: 0 0 12px var(--accent);
+    transform: scaleY(0); transform-origin: top; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.faq details[open]::before, .faq details:hover::before { transform: scaleY(1); }
+.faq details:hover { transform: translateX(4px); }
+.faq summary { padding-left: 62px; transition: color .25s; }
+.faq summary::before { counter-increment: q; content: counter(q, decimal-leading-zero);
+    position: absolute; left: 20px; top: 50%; transform: translateY(-50%);
+    color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .1em; opacity: .75;
+    transition: opacity .25s, text-shadow .25s; }
+.faq details:hover summary::before, .faq details[open] summary::before { opacity: 1; text-shadow: 0 0 10px var(--glow); }
+.faq details[open] summary { color: var(--accent); }
+.faq summary::after { transition: transform .45s cubic-bezier(.34,1.56,.64,1), text-shadow .25s; }
+.faq details[open] summary::after { text-shadow: 0 0 12px var(--glow); }
+.faq details p { padding-left: 62px; }
+.faq details[open] p { animation: faqText .5s cubic-bezier(.2,.8,.2,1) .08s backwards; }
+
+.faq.anim details { opacity: 0; }
+.faq.anim details.in { opacity: 1; animation: faqPop .8s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 90ms); }
+
+@keyframes faqPop {
+    from { opacity: 0; transform: translateY(28px) scale(.97); filter: blur(6px); }
+    to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes faqText {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 700px) {
+    .faq summary, .faq details p { padding-left: 52px; }
+    .faq details:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .faq.anim details { opacity: 1; }
+    .faq details:hover { transform: none; }
+}
+/* Hero drone: keep the vector crisp after its entrance motion completes. */
+.hero-drone-entry {
+    backface-visibility: hidden;
+}
+.hero-drone-entry svg {
+    overflow: visible;
+}
+
+/* Logo */
+.logo { display: flex; align-items: center; flex-shrink: 0; }
+.logo img { width: 44px; height: 44px; margin-right: 10px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(var(--accent-rgb), .55); }
+@media (min-width: 1000px) { .nav-links { column-gap: 14px; } }
+
+/* Hero uçuş animasyonu kutunun içinde kalır */
+.art { overflow: hidden; position: relative; perspective: 900px; }
+.hero-drone-rotation { animation: drone-flight 12s ease-in-out 2.6s infinite; }
+.art svg { width: 80%; margin: 4% auto; }
+.art::after {
+    content: ""; position: absolute; left: 30%; right: 30%; bottom: 14px; height: 10px;
+    border-radius: 50%; background: rgba(var(--accent-rgb), .35); filter: blur(8px);
+    animation: drone-shadow 4.8s ease-in-out 3s infinite;
+}
+@keyframes drone-shadow { 50% { transform: scaleX(.72); opacity: .5; } }
+.art:hover .rotor { animation-duration: .16s; }
+@media (prefers-reduced-motion: reduce) {
+    .hero-drone-rotation, .art::after { animation: none !important; }
+}

@@ -1,0 +1,20 @@
+#intro{position:fixed;inset:0;z-index:9999;overflow:hidden;cursor:pointer;display:grid;place-items:center;color:#f6f4f2}
+#intro .bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#2a1a10,#111214 62%)}
+#intro .floor{position:absolute;left:-50%;right:-50%;bottom:0;height:42%;background:linear-gradient(rgba(255,106,0,.35) 1px,transparent 1px) 0 0/100% 44px,linear-gradient(90deg,rgba(255,106,0,.25) 1px,transparent 1px) 50% 0/64px 100%;transform:perspective(380px) rotateX(62deg);transform-origin:bottom;-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000);animation:floor 1s linear infinite}
+#intro .intro-stage{max-width:92vw;position:relative;display:grid;justify-items:center;gap:22px;text-align:center}
+#intro .pad{position:relative;width:260px;height:260px;display:grid;place-items:center}
+#intro .ring{position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke-width:2}
+#intro .ring circle{stroke:rgba(255,255,255,.1)}
+#intro .ring .p{stroke:#ff6a00;stroke-linecap:round;stroke-dasharray:754;stroke-dashoffset:754;animation:ring 2.5s .2s cubic-bezier(.6,0,.2,1) forwards;filter:drop-shadow(0 0 6px #ff6a00)}
+#intro .drone{width:190px;position:relative;animation:lift 2.4s .2s cubic-bezier(.3,0,.2,1) both}
+#intro .drone svg{width:100%;display:block;overflow:visible}
+#intro .ir{transform-box:fill-box;transform-origin:center;animation:spin .12s linear infinite}
+#intro .name{font:800 clamp(1.4rem,6vw,2.4rem) "Orbitron",system-ui,sans-serif;display:flex;white-space:pre}
+#intro .name i{font-style:normal;opacity:0;animation:letter .5s forwards;animation-delay:calc(.5s + var(--i)*60ms)}
+#intro .status{font:500 .9rem system-ui,sans-serif;color:#aaa6a1;min-height:1.3em}
+#intro .intro-skip{position:absolute;right:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px));font:600 .72rem system-ui,sans-serif;color:#aaa6a1}
+@keyframes floor{to{background-position:0 44px,50% 0}}
+@keyframes ring{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes lift{0%{transform:translateY(46px) scale(.82);opacity:0}30%{transform:translateY(40px) scale(.86);opacity:1}100%{transform:none}}
+@keyframes letter{from{opacity:0;transform:translateY(16px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
